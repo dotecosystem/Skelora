@@ -1,0 +1,22 @@
+{
+  "name": "skelora",
+  "version": "6.6.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:full": "BUILD_OBFUSCATION=full node scripts/build.mjs",
+    "build:dev": "node scripts/build.mjs --dev",
+    "test": "node scripts/test-function.mjs",
+    "verify": "node scripts/verify-dist.mjs",
+    "check": "node scripts/verify-dist.mjs && node scripts/check-assets.mjs",
+    "lint": "node scripts/lint.mjs"
+  },
+  "devDependencies": {
+    "csso": "5.0.5",
+    "html-minifier-terser": "7.2.0",
+    "javascript-obfuscator": "4.1.1",
+    "jsdom": "^24.1.3",
+    "sharp": "^0.33.5",
+    "terser": "5.31.6"
+  }
+}

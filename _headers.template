@@ -1,0 +1,37 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+  Content-Security-Policy: default-src 'self'; script-src 'self' __INLINE_HASH__ https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: __SUPABASE__ https://img.youtube.com; media-src 'self' blob: __SUPABASE__; font-src 'self'; connect-src 'self' __SUPABASE__; frame-src https://www.google.com https://www.youtube-nocookie.com https://www.youtube.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# Admin: a second, stricter CSP (browsers enforce BOTH policies, i.e. the intersection), no caching, no indexing
+/admin/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self' __SUPABASE__; img-src 'self' data: blob: __SUPABASE__; media-src 'self' blob: __SUPABASE__; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+
+# Function responses are never cached or framed
+/api/*
+  Cache-Control: no-store
+  Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+
+# HTML is never cached as immutable: always revalidate so a new deploy is picked up at once
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/admin/sw.js
+  Cache-Control: no-cache
+
+# Content-hashed files (name changes whenever the content changes) are safe to cache for a year: JS, CSS, fonts, AVIF/WebP images.
+# NOTE: Cloudflare MERGES headers from every matching rule, so the rules below deliberately never overlap.
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Everything else under /assets keeps a stable filename: cache for a day, serve stale while revalidating
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

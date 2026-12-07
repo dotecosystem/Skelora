@@ -1,0 +1,19 @@
+{
+  "_note": "NOT ACTIVE until you create them in a Cloudflare ZONE (custom domain on Cloudflare). *.pages.dev has no zone, so there use the in-function limiter. Allowed periods/characteristics/rule counts depend on your Cloudflare plan: check the dashboard before applying.",
+  "phase": "http_ratelimit",
+  "rules": [
+    {
+      "description": "SKELORA enquiry: max 5 POSTs per 10 min per IP",
+      "expression": "(http.request.method eq \"POST\" and http.request.uri.path eq \"/api/enquiry\")",
+      "action": "block",
+      "ratelimit": { "characteristics": ["cf.colo.id", "ip.src"], "period": 600, "requests_per_period": 5, "mitigation_timeout": 600 }
+    },
+    {
+      "description": "SKELORA admin area: max 120 requests per minute per IP",
+      "expression": "(starts_with(http.request.uri.path, \"/admin/\"))",
+      "action": "managed_challenge",
+      "ratelimit": { "characteristics": ["cf.colo.id", "ip.src"], "period": 60, "requests_per_period": 120, "mitigation_timeout": 600 }
+    }
+  ],
+  "free_plan_variant_note": "Free plans typically allow few rules and only a 10 second period, for example one rule: period 10, requests_per_period 5, mitigation_timeout 10, on (http.request.uri.path eq \"/api/enquiry\"). Verify current limits in the dashboard."
+}

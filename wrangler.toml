@@ -1,0 +1,15 @@
+# Cloudflare Pages configuration. NON-SECRET values only. Secrets (ENQUIRY_TOKEN, TURNSTILE_SECRET) are set in the
+# dashboard (Workers & Pages > skelora > Settings > Variables and Secrets > "Encrypt") or with `wrangler pages secret put`.
+name = "skelora"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"
+
+[env.production.vars]
+ENVIRONMENT = "production"                      # anything other than exactly "development" is treated as production (fail closed)
+ALLOWED_ORIGIN = "https://skelora.pages.dev"    # comma-separate extra origins, e.g. your custom domain
+SUPABASE_URL = "https://salodhmumebihqlybvne.supabase.co"
+
+[env.preview.vars]
+ENVIRONMENT = "production"                      # previews also fail closed; add the preview origin to ALLOWED_ORIGIN in the dashboard to test
+ALLOWED_ORIGIN = "https://skelora.pages.dev"
+SUPABASE_URL = "https://salodhmumebihqlybvne.supabase.co"

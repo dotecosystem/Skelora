@@ -1,0 +1,12 @@
+{
+  "_note": "NOT ACTIVE until created in a Cloudflare zone. Expression syntax is Cloudflare Rules language.",
+  "phase": "http_request_firewall_custom",
+  "rules": [
+    { "description": "Only POST (and OPTIONS) may reach /api/enquiry", "action": "block",
+      "expression": "(http.request.uri.path eq \"/api/enquiry\" and not http.request.method in {\"POST\" \"OPTIONS\"})" },
+    { "description": "Challenge anonymous traffic to the admin app", "action": "managed_challenge",
+      "expression": "(starts_with(http.request.uri.path, \"/admin/\") and not cf.client.bot)" },
+    { "description": "Block common probe paths", "action": "block",
+      "expression": "(http.request.uri.path contains \"/.env\" or http.request.uri.path contains \"/.git\" or http.request.uri.path contains \"/wp-admin\" or http.request.uri.path contains \"/supabase/\")" }
+  ]
+}

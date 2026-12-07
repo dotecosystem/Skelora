@@ -1,0 +1,8 @@
+# Local development ONLY: copy to .dev.vars (git-ignored). Run: npm run build:dev && npx wrangler pages dev dist
+ENVIRONMENT=development
+ALLOWED_ORIGIN=http://localhost:8788
+SUPABASE_URL=https://YOUR-DEV-PROJECT.supabase.co
+SUPABASE_PUBLISHABLE_KEY=YOUR-DEV-PUBLISHABLE-KEY
+ENQUIRY_TOKEN=local-dev-token-change-me
+# Cloudflare's documented DUMMY Turnstile keys (always pass). They are public test values, not secrets.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA

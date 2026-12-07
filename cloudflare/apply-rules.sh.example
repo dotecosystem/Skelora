@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# TEMPLATE, never run automatically. Needs a custom domain (zone) on Cloudflare and an API token with Zone > WAF/Rulesets edit.
+# Export the token in YOUR shell only (never commit it):  export CF_API_TOKEN=...  CF_ZONE_ID=...
+# Read the JSON in this folder first and adjust it to your plan, then convert each "rules" array into a ruleset PUT:
+#   curl -X PUT "https://api.cloudflare.com/client/v4/zones/$CF_ZONE_ID/rulesets/phases/http_ratelimit/entrypoint" \
+#        -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" --data @your-ruleset.json
+# The dashboard route (Security > WAF > Rate limiting rules / Custom rules) is simpler and is what docs/MANUAL-STEPS.md describes.
+echo "This is a template. Do not run it unedited."; exit 1
